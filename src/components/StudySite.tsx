@@ -59,6 +59,7 @@ function normalizeMarkdown(source: string) {
   return withoutDocumentTitle
     .replace(/\u200b/g, '')
     .replace(/^#([^#\s])/gm, '# $1')
+    .replace(/\*\*([^*\n]+?)([：:])\*\*/g, '**$1**$2')
     .replace(/\]\(notation\.html\)/g, '](/notes/notation)')
     .replace(/(?:\.\.\/)?images\//g, '/notes-assets/')
 }

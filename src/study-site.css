@@ -994,13 +994,17 @@
 
 .markdown-body .katex {
   font-size: 1.02em;
-  line-height: 1.2;
-  vertical-align: -0.08em;
+  line-height: 1.25;
+  vertical-align: -0.12em;
 }
 
 .markdown-body .katex-display > .katex {
   font-size: 1em;
   vertical-align: 0;
+}
+
+.markdown-body p > .katex:has(.mfrac) {
+  margin: 0 0.08em;
 }
 
 .inline-note-link {
