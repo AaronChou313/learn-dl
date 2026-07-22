@@ -23,11 +23,11 @@ Use a single system sans-serif family for Chinese and interface text. Mathematic
 
 ## Layout
 
-Desktop uses a four-region workbench: settings rail, network canvas, calculation inspector, and bottom timeline. On narrower screens the settings and inspector become horizontally adjacent panels below the canvas; on phones they stack vertically and the timeline remains sticky.
+The site shell uses a compact top navigation shared by course notes and the workbench. Notes use a course sidebar, a constrained reading column, and an optional chapter outline. The desktop workbench uses four regions: settings rail, network canvas, calculation inspector, and bottom timeline. On narrower screens, note navigation becomes a drawer; workbench settings and inspector move below the canvas, and the timeline remains sticky.
 
 ## Components
 
-Controls use 6px radii, clear 1px borders, and consistent 32-36px heights. Buttons use Lucide icons where a familiar symbol exists. Panels are structural regions rather than floating cards. Network nodes use stable circular dimensions and semantic rings for active states.
+Controls use 6px radii, clear 1px borders, and consistent 32-36px heights. Buttons use Lucide icons where a familiar symbol exists. Panels are structural regions rather than floating cards. Reading surfaces cap prose width at roughly 72 characters and keep source attribution visible. Network nodes use stable circular dimensions and semantic rings for active states.
 
 ## Motion
 

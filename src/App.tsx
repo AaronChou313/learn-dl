@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import katex from 'katex'
 import {
   Activity,
@@ -14,6 +14,9 @@ import {
   SlidersHorizontal,
   Sparkles,
 } from 'lucide-react'
+import { courseVideoUrl } from './content/catalog'
+
+const StudySite = lazy(() => import('./components/StudySite'))
 
 type Activation = 'sigmoid' | 'relu' | 'tanh'
 type Loss = 'bce' | 'mse'
@@ -682,9 +685,10 @@ function Timeline({ current, total, playing, stage, onChange, onPlay, onPrev, on
   )
 }
 
-export default function App() {
-  const [config, setConfig] = useState<Config>(() => copyConfig(tutorials[0].config))
-  const [tutorialId, setTutorialId] = useState(tutorials[0].id)
+function Workbench({ initialTutorialId = 'logistic' }: { initialTutorialId?: string }) {
+  const initialTutorial = tutorials.find((tutorial) => tutorial.id === initialTutorialId) ?? tutorials[0]
+  const [config, setConfig] = useState<Config>(() => copyConfig(initialTutorial.config))
+  const [tutorialId, setTutorialId] = useState(initialTutorial.id)
   const [stepIndex, setStepIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
   const steps = useMemo(() => buildSteps(config), [config])
@@ -782,5 +786,56 @@ export default function App() {
         onReset={() => { setStepIndex(0); setPlaying(false) }}
       />
     </main>
+  )
+}
+
+function parseInitialRoute() {
+  const hash = window.location.hash.replace(/^#/, '')
+  if (hash.startsWith('lab/')) return { view: 'lab' as const, tutorialId: hash.slice(4) }
+  if (hash.startsWith('notes/')) return { view: 'notes' as const, chapterId: hash.slice(6) }
+  return { view: 'notes' as const }
+}
+
+export default function App() {
+  const initialRoute = useMemo(parseInitialRoute, [])
+  const [view, setView] = useState<'notes' | 'lab'>(initialRoute.view)
+  const [labTutorialId, setLabTutorialId] = useState(initialRoute.view === 'lab' ? initialRoute.tutorialId : 'logistic')
+  const [notesSession, setNotesSession] = useState(0)
+
+  const openNotes = () => {
+    setNotesSession((value) => value + 1)
+    setView('notes')
+    window.history.replaceState(null, '', '#notes')
+  }
+
+  const openLab = (tutorialId = 'logistic') => {
+    setLabTutorialId(tutorialId)
+    setView('lab')
+    window.history.replaceState(null, '', `#lab/${tutorialId}`)
+  }
+
+  return (
+    <div className="site-root">
+      <header className="site-header">
+        <button type="button" className="site-brand" onClick={openNotes}>
+          <span><Activity size={18} /></span>
+          <div><strong>Deep Learning 学习站</strong><small>Notes + Neural Workbench</small></div>
+        </button>
+        <nav aria-label="站点导航">
+          <button type="button" className={view === 'notes' ? 'active' : ''} onClick={openNotes}><BookOpen size={15} /> 课程笔记</button>
+          <button type="button" className={view === 'lab' ? 'active' : ''} onClick={() => openLab(labTutorialId)}><SlidersHorizontal size={15} /> 神经网络实验台</button>
+        </nav>
+        <a href={courseVideoUrl} target="_blank" rel="noreferrer"><Play size={14} fill="currentColor" /> 吴恩达课程视频</a>
+      </header>
+      <div className="site-content">
+        {view === 'notes'
+          ? (
+            <Suspense fallback={<div className="site-loading" aria-label="正在载入课程笔记"><span /><span /><span /></div>}>
+              <StudySite key={notesSession} initialChapterId={notesSession === 0 && initialRoute.view === 'notes' ? initialRoute.chapterId : undefined} onOpenLab={openLab} />
+            </Suspense>
+          )
+          : <Workbench key={labTutorialId} initialTutorialId={labTutorialId} />}
+      </div>
+    </div>
   )
 }

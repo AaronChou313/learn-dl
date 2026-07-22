@@ -14,11 +14,11 @@ The primary audience is Chinese-speaking deep-learning beginners who are moving 
 
 ## Product Purpose
 
-This product turns forward propagation, loss calculation, backpropagation, and parameter updates into a controllable visual sequence. Success means a learner can start with one neuron, explain what happens at each step, and then recognize the same operations when dimensions and depth increase.
+This product combines a structured Chinese course-note library with a controllable neural-network workbench. It turns forward propagation, loss calculation, backpropagation, and parameter updates into a visual sequence while keeping the relevant course explanation close at hand. Success means a learner can read a concept, reproduce it in the lab, and recognize the same operations when dimensions and depth increase.
 
 ## Positioning
 
-Every animation is paired with the exact calculation it represents, so network diagrams and mathematical notation never drift apart.
+Course notes establish the concept; the workbench makes the corresponding calculation observable. Every animation is paired with the exact calculation it represents, so explanations, network diagrams, and mathematical notation never drift apart.
 
 ## Brand Personality
 
@@ -31,6 +31,8 @@ Avoid decorative AI imagery, neon-on-dark developer aesthetics, oversized market
 ## Design Principles
 
 - Keep the network, the current operation, and the formula visible together.
+- Connect relevant note chapters directly to matching laboratory presets.
+- Preserve clear attribution and non-commercial-use notices for all republished notes.
 - Reveal complexity progressively from scalar to vector to matrix notation.
 - Let learners control time through pause, previous, next, replay, and scrubbing.
 - Use color consistently to distinguish data, parameters, activations, loss, and gradients.

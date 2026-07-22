@@ -1,5 +1,5 @@
 {
-  "name": "neural-workbench",
+  "name": "deep-learning-study-site",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -12,9 +12,14 @@
     "@vitejs/plugin-react": "latest",
     "katex": "latest",
     "lucide-react": "latest",
-    "vite": "latest",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "react-markdown": "^10.1.0",
+    "rehype-katex": "^7.0.1",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "vite": "latest"
   },
   "devDependencies": {
     "@types/react": "latest",
