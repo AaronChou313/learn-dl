@@ -48,14 +48,24 @@
 
 ## 笔记来源与授权说明
 
-本站课程笔记转载并重新编排自开源项目 [fengdu78/deeplearning_ai_books](https://github.com/fengdu78/deeplearning_ai_books)，主要由黄海广博士及原项目贡献者整理，内容对应吴恩达老师的 Deep Learning Specialization。
+本站课程笔记转载并重新编排自公开分享项目 [fengdu78/deeplearning_ai_books](https://github.com/fengdu78/deeplearning_ai_books)，主要由黄海广博士及原项目贡献者整理，内容对应吴恩达老师的 Deep Learning Specialization。
 
 原项目 README 声明笔记可以免费传播、不得用于商业用途，转载时须注明原始仓库。本站未将转载内容声明为原创，并在笔记首页和每个阅读页持续展示来源。
 
-- [开源笔记原仓库](https://github.com/fengdu78/deeplearning_ai_books)
+- [转载笔记原仓库](https://github.com/fengdu78/deeplearning_ai_books)
 - [吴恩达课程视频（Bilibili）](https://www.bilibili.com/video/BV16r4y1Y7jv)
 - [Deep Learning Specialization（Coursera）](https://www.coursera.org/specializations/deep-learning)
 - 详细说明见 [NOTICE-NOTES.md](./NOTICE-NOTES.md)
+
+## 仓库授权
+
+本仓库采用混合授权，不能将整个仓库笼统理解为 MIT：
+
+- 本项目自行编写的程序代码、样式、配置和原创文档使用 [MIT License](./LICENSE-CODE)。
+- `src/content/notes/` 与 `public/notes-assets/` 不适用 MIT，仅遵循上游 README 声明的“禁止商用、自由传播、保留署名”条件。
+- 根目录 [LICENSE](./LICENSE) 用于说明授权边界；[NOTICE-NOTES.md](./NOTICE-NOTES.md) 保留转载来源和上游原始声明。
+
+因此，本项目代码是开源软件，但包含的转载教程笔记不是 OSI 定义下的开源内容。若要将网站用于商业场景，应先移除这些转载笔记与配图，或另行取得原权利人的明确许可。
 
 ## 内容存储约定
 

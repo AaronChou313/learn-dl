@@ -35,6 +35,7 @@ type Config = {
 type Tutorial = {
   id: string
   short: string
+  mobileName: string
   name: string
   subtitle: string
   config: Config
@@ -64,6 +65,7 @@ const tutorials: Tutorial[] = [
   {
     id: 'logistic',
     short: '01',
+    mobileName: '逻辑回归',
     name: '逻辑回归',
     subtitle: '从一条决策边界开始',
     config: { layers: [1], activation: 'sigmoid', outputActivation: 'sigmoid', loss: 'bce', learningRate: 0.1, dataMode: 'scalar' },
@@ -71,6 +73,7 @@ const tutorials: Tutorial[] = [
   {
     id: 'neuron',
     short: '02',
+    mobileName: '单神经元',
     name: '单个神经元',
     subtitle: '线性组合与非线性激活',
     config: { layers: [1], activation: 'relu', outputActivation: 'relu', loss: 'mse', learningRate: 0.05, dataMode: 'vector' },
@@ -78,6 +81,7 @@ const tutorials: Tutorial[] = [
   {
     id: 'shallow',
     short: '03',
+    mobileName: '浅层',
     name: '浅层网络',
     subtitle: '隐藏层如何学习特征',
     config: { layers: [3, 1], activation: 'tanh', outputActivation: 'sigmoid', loss: 'bce', learningRate: 0.05, dataMode: 'vector' },
@@ -85,6 +89,7 @@ const tutorials: Tutorial[] = [
   {
     id: 'deep',
     short: '04',
+    mobileName: '深层',
     name: '深层网络',
     subtitle: '逐层抽象与链式法则',
     config: { layers: [4, 3, 2, 1], activation: 'relu', outputActivation: 'sigmoid', loss: 'bce', learningRate: 0.01, dataMode: 'batch' },
@@ -685,10 +690,9 @@ function Timeline({ current, total, playing, stage, onChange, onPlay, onPrev, on
   )
 }
 
-function Workbench({ initialTutorialId = 'logistic' }: { initialTutorialId?: string }) {
+function Workbench({ initialTutorialId = 'logistic', onModeChange }: { initialTutorialId?: string; onModeChange: (tutorialId: string) => void }) {
   const initialTutorial = tutorials.find((tutorial) => tutorial.id === initialTutorialId) ?? tutorials[0]
   const [config, setConfig] = useState<Config>(() => copyConfig(initialTutorial.config))
-  const [tutorialId, setTutorialId] = useState(initialTutorial.id)
   const [stepIndex, setStepIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
   const steps = useMemo(() => buildSteps(config), [config])
@@ -726,32 +730,13 @@ function Workbench({ initialTutorialId = 'logistic' }: { initialTutorialId?: str
 
   const changeConfig = (next: Config) => {
     setConfig(next)
-    setTutorialId('custom')
+    onModeChange('custom')
     setPlaying(false)
     setStepIndex(0)
   }
 
-  const selectTutorial = (tutorial: Tutorial) => {
-    setConfig(copyConfig(tutorial.config))
-    setTutorialId(tutorial.id)
-    setStepIndex(0)
-    setPlaying(true)
-  }
-
   return (
     <main className="app-shell">
-      <header className="topbar">
-        <div className="brand"><span className="brand-mark"><Activity size={19} /></span><div><h1>神经网络实验台</h1><p>Neural Workbench</p></div></div>
-        <nav className="tutorial-nav" aria-label="配套教程">
-          {tutorials.map((tutorial) => (
-            <button key={tutorial.id} type="button" className={tutorialId === tutorial.id ? 'active' : ''} onClick={() => selectTutorial(tutorial)} aria-pressed={tutorialId === tutorial.id}>
-              <span>{tutorial.short}</span><strong>{tutorial.name}</strong>
-            </button>
-          ))}
-        </nav>
-        <div className="topbar-status"><BookOpen size={15} /><span>{tutorialId === 'custom' ? '自由探索' : '教程模式'}</span><button type="button" title="本工具将公式与动画逐步对应" aria-label="帮助"><CircleHelp size={17} /></button></div>
-      </header>
-
       <SettingsPanel config={config} onChange={changeConfig} />
 
       <section className="workspace" aria-label="网络可视化">
@@ -801,6 +786,7 @@ export default function App() {
   const [view, setView] = useState<'notes' | 'lab'>(initialRoute.view)
   const [labTutorialId, setLabTutorialId] = useState(initialRoute.view === 'lab' ? initialRoute.tutorialId : 'logistic')
   const [notesSession, setNotesSession] = useState(0)
+  const [labSession, setLabSession] = useState(0)
 
   const openNotes = () => {
     setNotesSession((value) => value + 1)
@@ -810,20 +796,32 @@ export default function App() {
 
   const openLab = (tutorialId = 'logistic') => {
     setLabTutorialId(tutorialId)
+    setLabSession((value) => value + 1)
     setView('lab')
     window.history.replaceState(null, '', `#lab/${tutorialId}`)
   }
 
   return (
-    <div className="site-root">
-      <header className="site-header">
+    <div className={`site-root site-root--${view}`}>
+      <header className={`site-header site-header--${view}`}>
         <button type="button" className="site-brand" onClick={openNotes}>
           <span><Activity size={18} /></span>
           <div><strong>Deep Learning 学习站</strong><small>Notes + Neural Workbench</small></div>
         </button>
         <nav aria-label="站点导航">
-          <button type="button" className={view === 'notes' ? 'active' : ''} onClick={openNotes}><BookOpen size={15} /> 课程笔记</button>
-          <button type="button" className={view === 'lab' ? 'active' : ''} onClick={() => openLab(labTutorialId)}><SlidersHorizontal size={15} /> 神经网络实验台</button>
+          <button type="button" aria-label="课程笔记" className={view === 'notes' ? 'active' : ''} onClick={openNotes}><BookOpen size={15} /><span className="nav-label-full">课程笔记</span><span className="nav-label-short">笔记</span></button>
+          <button type="button" className={view === 'lab' ? 'active' : ''} onClick={() => openLab(labTutorialId === 'custom' ? 'logistic' : labTutorialId)}><SlidersHorizontal size={15} /> 实验台</button>
+          {view === 'lab' && (
+            <div className="lab-preset-nav" aria-label="实验教程">
+              <span>教程</span>
+              {tutorials.map((tutorial) => (
+                <button key={tutorial.id} type="button" aria-label={tutorial.name} className={labTutorialId === tutorial.id ? 'active' : ''} onClick={() => openLab(tutorial.id)} aria-pressed={labTutorialId === tutorial.id}>
+                  <span className="nav-label-full">{tutorial.name}</span><span className="nav-label-short">{tutorial.mobileName}</span>
+                </button>
+              ))}
+              {labTutorialId === 'custom' && <strong>自由探索</strong>}
+            </div>
+          )}
         </nav>
         <a href={courseVideoUrl} target="_blank" rel="noreferrer"><Play size={14} fill="currentColor" /> 吴恩达课程视频</a>
       </header>
@@ -834,7 +832,7 @@ export default function App() {
               <StudySite key={notesSession} initialChapterId={notesSession === 0 && initialRoute.view === 'notes' ? initialRoute.chapterId : undefined} onOpenLab={openLab} />
             </Suspense>
           )
-          : <Workbench key={labTutorialId} initialTutorialId={labTutorialId} />}
+          : <Workbench key={labSession} initialTutorialId={labTutorialId} onModeChange={setLabTutorialId} />}
       </div>
     </div>
   )

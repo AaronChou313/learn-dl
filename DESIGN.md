@@ -19,11 +19,11 @@ Focused laboratory notebook under clear daylight. The product uses a restrained 
 
 ## Typography
 
-Use a single system sans-serif family for Chinese and interface text. Mathematical expressions use KaTeX's serif math fonts. UI type follows a compact fixed scale from 12px labels to 22px page title.
+Use a single system sans-serif family for Chinese and interface text. Mathematical expressions use KaTeX's serif math fonts. Desktop UI type follows a compact fixed scale from 11px secondary labels to 22px page titles; mobile instructional text and controls use a 14px minimum. Long formulas scroll inside their own containers and never overlap adjacent content.
 
 ## Layout
 
-The site shell uses a compact top navigation shared by course notes and the workbench. Notes use a course sidebar, a constrained reading column, and an optional chapter outline. The desktop workbench uses four regions: settings rail, network canvas, calculation inspector, and bottom timeline. On narrower screens, note navigation becomes a drawer; workbench settings and inspector move below the canvas, and the timeline remains sticky.
+The site shell uses one compact top navigation shared by course notes and the workbench. When the workbench is active, its four tutorial presets appear inside this same navigation rather than creating a second bar. Notes use a course sidebar, a constrained reading column, and an optional chapter outline. The desktop workbench uses four regions: settings rail, network canvas, calculation inspector, and bottom timeline. On narrower screens, note navigation becomes a drawer; workbench settings and inspector move below the canvas, and the timeline remains sticky.
 
 ## Components
 

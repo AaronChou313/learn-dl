@@ -204,7 +204,7 @@ function NotesHome({ onSelect, onOpenLab }: { onSelect: (chapter: NoteChapter) =
       <section className="notes-resources">
         <a href={officialCourseUrl} target="_blank" rel="noreferrer"><BookOpen size={18} /><span><strong>Deep Learning Specialization</strong><small>Coursera 官方课程页面</small></span><ExternalLink size={15} /></a>
         <a href={courseVideoUrl} target="_blank" rel="noreferrer"><PlayCircle size={18} /><span><strong>吴恩达课程视频</strong><small>Bilibili 视频合集</small></span><ExternalLink size={15} /></a>
-        <a href={notesSourceUrl} target="_blank" rel="noreferrer"><GitFork size={18} /><span><strong>开源笔记原仓库</strong><small>fengdu78/deeplearning_ai_books</small></span><ExternalLink size={15} /></a>
+        <a href={notesSourceUrl} target="_blank" rel="noreferrer"><GitFork size={18} /><span><strong>转载笔记原仓库</strong><small>fengdu78/deeplearning_ai_books</small></span><ExternalLink size={15} /></a>
       </section>
     </div>
   )

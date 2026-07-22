@@ -1,0 +1,44 @@
+Mixed Licensing Notice
+======================
+
+This repository contains materials under different licensing terms. No single
+license applies to every file in the repository.
+
+1. Original project code
+------------------------
+
+Unless a file is listed in section 2, source code and original project files
+created for Deep Learning Study Site are licensed under the MIT License. The
+complete MIT terms are provided in LICENSE-CODE.
+
+This generally includes the application source code, styles, configuration,
+and original project documentation.
+
+2. Republished course notes and images
+--------------------------------------
+
+The following paths are excluded from the MIT License:
+
+- src/content/notes/
+- public/notes-assets/
+
+These materials were republished and reorganized from:
+
+https://github.com/fengdu78/deeplearning_ai_books
+
+The upstream project does not provide a separate standard license file. Its
+README states that the documents are free, must not be used commercially, may
+be freely distributed, and must retain attribution to the upstream repository.
+
+Accordingly, the republished notes and images remain subject only to those
+upstream conditions. They are not relicensed under MIT, and no additional
+rights are granted by this repository. See NOTICE-NOTES.md for attribution and
+the original statement.
+
+3. Third-party software and other rights
+----------------------------------------
+
+Third-party packages, fonts, trademarks, course names, videos, and other
+external materials remain subject to their respective owners' terms. Nothing
+in this repository grants rights to those materials beyond the permissions
+provided by their owners.
