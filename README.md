@@ -2,6 +2,10 @@
 
 一个面向中文深度学习初学者的“课程笔记 + 神经网络实验台”学习网站。项目将吴恩达 Deep Learning Specialization 中文课程笔记与可逐步控制的神经网络可视化结合起来，让概念、公式和计算过程能够相互对应。
 
+## 在线预览
+
+[打开 Deep Learning 学习站](https://learn-dl.aaronchou313.workers.dev/)
+
 ## 主要功能
 
 ### 课程笔记

@@ -812,8 +812,8 @@ export default function App() {
           <button type="button" aria-label="课程笔记" className={view === 'notes' ? 'active' : ''} onClick={openNotes}><BookOpen size={15} /><span className="nav-label-full">课程笔记</span><span className="nav-label-short">笔记</span></button>
           <button type="button" className={view === 'lab' ? 'active' : ''} onClick={() => openLab(labTutorialId === 'custom' ? 'logistic' : labTutorialId)}><SlidersHorizontal size={15} /> 实验台</button>
           {view === 'lab' && (
-            <div className="lab-preset-nav" aria-label="实验教程">
-              <span>教程</span>
+            <div className="lab-preset-nav" aria-label="经典示例">
+              <span>经典示例</span>
               {tutorials.map((tutorial) => (
                 <button key={tutorial.id} type="button" aria-label={tutorial.name} className={labTutorialId === tutorial.id ? 'active' : ''} onClick={() => openLab(tutorial.id)} aria-pressed={labTutorialId === tutorial.id}>
                   <span className="nav-label-full">{tutorial.name}</span><span className="nav-label-short">{tutorial.mobileName}</span>

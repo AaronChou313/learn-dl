@@ -192,7 +192,7 @@
 
 .study-layout {
   display: grid;
-  grid-template-columns: 254px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr);
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -210,10 +210,10 @@
   z-index: 2;
   top: 0;
   display: flex;
-  height: 50px;
+  height: 52px;
   align-items: center;
   justify-content: space-between;
-  padding: 0 15px;
+  padding: 0 17px;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
@@ -236,7 +236,7 @@
 }
 
 .course-sidebar nav {
-  padding: 8px 10px 24px;
+  padding: 10px 12px 28px;
 }
 
 .course-group {
@@ -248,10 +248,10 @@
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) auto;
   width: 100%;
-  min-height: 46px;
+  min-height: 52px;
   align-items: center;
-  gap: 7px;
-  padding: 7px 5px;
+  gap: 9px;
+  padding: 8px 6px;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -273,7 +273,7 @@
 
 .course-group-toggle strong,
 .course-group-label strong {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
 }
 
@@ -282,17 +282,17 @@
 }
 
 .course-chapters {
-  padding: 0 0 8px 32px;
+  padding: 0 0 10px 34px;
 }
 
 .course-chapters button {
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr) auto;
   width: 100%;
-  min-height: 38px;
+  min-height: 43px;
   align-items: center;
-  gap: 6px;
-  padding: 6px 7px;
+  gap: 7px;
+  padding: 7px 8px;
   border: 0;
   border-radius: 5px;
   color: var(--muted);
@@ -312,11 +312,11 @@
 }
 
 .course-chapters button > span {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .course-chapters button > strong {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -329,10 +329,10 @@
   overflow-y: auto;
   padding: 38px clamp(24px, 5vw, 72px) 70px;
   background:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    linear-gradient(oklch(0.97 0.002 70) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.97 0.002 70) 1px, transparent 1px),
     var(--bg);
-  background-size: 30px 30px;
+  background-size: 36px 36px;
 }
 
 .notes-intro {
@@ -706,7 +706,7 @@
 
 .note-reader-shell {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 230px;
+  grid-template-columns: minmax(0, 1fr) 248px;
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
@@ -718,7 +718,7 @@
   max-width: 850px;
   min-width: 0;
   margin: 0 auto;
-  padding: 36px 48px 70px;
+  padding: 36px 40px 70px;
 }
 
 .reader-mobile-bar {
@@ -1056,38 +1056,38 @@
   align-self: start;
   max-height: calc(100dvh - 56px);
   overflow-y: auto;
-  padding: 37px 20px 30px 0;
+  padding: 37px 22px 30px 0;
 }
 
 .page-outline > div {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding-bottom: 10px;
+  gap: 8px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 
 .page-outline > div strong {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .page-outline nav {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-top: 8px;
+  gap: 3px;
+  margin-top: 10px;
 }
 
 .page-outline button {
   width: 100%;
-  padding: 5px 7px;
+  padding: 7px 8px;
   border: 0;
   border-radius: 4px;
   color: var(--muted);
   background: transparent;
   cursor: pointer;
-  font-size: 11px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: 1.45;
   text-align: left;
 }
 
@@ -1097,15 +1097,15 @@
 }
 
 .page-outline button.nested {
-  padding-left: 16px;
-  font-size: 10px;
+  padding-left: 18px;
+  font-size: 11px;
 }
 
 .page-outline > small {
   display: block;
-  margin: 10px 7px;
+  margin: 12px 8px;
   color: var(--faint);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
@@ -1113,12 +1113,57 @@
   display: none;
 }
 
+@media (min-width: 1600px) {
+  .study-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .course-sidebar-head strong,
+  .page-outline > div strong {
+    font-size: 14px;
+  }
+
+  .course-group-toggle strong,
+  .course-group-label strong {
+    font-size: 14px;
+  }
+
+  .course-chapters button > span,
+  .page-outline button.nested {
+    font-size: 12px;
+  }
+
+  .course-chapters button > strong,
+  .page-outline button {
+    font-size: 13px;
+  }
+
+  .note-reader-shell {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  .note-reader {
+    max-width: 1040px;
+    padding-right: 56px;
+    padding-left: 56px;
+  }
+
+  .markdown-body {
+    max-width: 78ch;
+    font-size: 17px;
+  }
+
+  .page-outline {
+    padding-right: 28px;
+  }
+}
+
 @media (max-width: 1120px) {
   .site-header--lab { grid-template-columns: 224px minmax(0, 1fr); }
   .site-header--lab > a { display: none; }
   .lab-preset-nav { overflow-x: auto; }
-  .study-layout { grid-template-columns: 224px minmax(0, 1fr); }
-  .note-reader-shell { grid-template-columns: minmax(0, 1fr) 190px; }
+  .study-layout { grid-template-columns: 236px minmax(0, 1fr); }
+  .note-reader-shell { grid-template-columns: minmax(0, 1fr) 208px; }
   .note-reader { padding-right: 32px; padding-left: 32px; }
   .notes-intro { grid-template-columns: 1fr; gap: 25px; }
   .learning-loop { flex-direction: row; }
