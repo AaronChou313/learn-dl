@@ -492,6 +492,23 @@ p {
   pointer-events: none;
 }
 
+.svg-index {
+  font-size: 6px;
+  font-weight: 700;
+}
+
+.svg-index--sup {
+  letter-spacing: -0.5px;
+}
+
+.svg-index--sub {
+  font-size: 6.5px;
+}
+
+.svg-label-suffix {
+  font-size: 8px;
+}
+
 .node-param {
   fill: var(--primary-dark);
 }
@@ -1007,6 +1024,619 @@ p {
   font-size: 10px;
 }
 
+.training-shell {
+  grid-template-columns: 252px minmax(620px, 1fr) 340px;
+  grid-template-rows: minmax(0, 1fr) 112px;
+}
+
+.training-settings {
+  padding-bottom: 22px;
+}
+
+.training-dataset-summary > strong {
+  display: block;
+  font-size: 14px;
+}
+
+.training-dataset-summary > p,
+.training-method-note,
+.depth-caveat {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.training-dataset-summary > p {
+  margin-top: 6px;
+}
+
+.training-dataset-summary dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 12px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.training-dataset-summary dl > div {
+  min-width: 0;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.training-dataset-summary dl > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.training-dataset-summary dt,
+.training-dataset-summary dd {
+  margin: 0;
+}
+
+.training-dataset-summary dt {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.training-dataset-summary dd {
+  margin-top: 3px;
+  color: var(--data);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.training-model-picker {
+  display: grid;
+  gap: 7px;
+}
+
+.training-model-picker button {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  cursor: pointer;
+  text-align: left;
+}
+
+.training-model-picker button:hover,
+.training-model-picker button.selected {
+  border-color: oklch(0.73 0.075 70);
+  background: var(--primary-pale);
+}
+
+.training-model-picker button > span,
+.training-model-picker strong,
+.training-model-picker small {
+  display: block;
+}
+
+.training-model-picker strong {
+  font-size: 12px;
+}
+
+.training-model-picker small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.training-model-picker svg {
+  color: var(--faint);
+}
+
+.training-controls label {
+  display: block;
+  font-size: 12px;
+  font-weight: 620;
+}
+
+.training-controls select {
+  width: 100%;
+  height: 34px;
+  margin-top: 6px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.training-controls > button {
+  display: flex;
+  width: 100%;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.training-controls > button:hover {
+  background: var(--surface-strong);
+}
+
+.training-method-note {
+  padding: 10px;
+  border-left: 3px solid var(--data);
+  background: var(--data-pale);
+}
+
+.training-workspace {
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.training-workspace-head {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid oklch(0.9 0.008 70 / 0.8);
+  background: oklch(1 0 0 / 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.training-readouts {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.training-readouts > div {
+  min-width: 76px;
+  padding: 7px 8px;
+  background: var(--bg);
+  text-align: right;
+}
+
+.training-readouts span,
+.training-readouts strong {
+  display: block;
+}
+
+.training-readouts span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.training-readouts strong {
+  margin-top: 2px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.training-stage {
+  display: grid;
+  grid-template-columns: minmax(360px, 1.45fr) minmax(240px, 0.75fr);
+  gap: 12px;
+  padding: 14px 18px 12px;
+}
+
+.training-decision-panel,
+.training-network-panel,
+.model-comparison {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: oklch(1 0 0 / 0.94);
+}
+
+.training-decision-panel,
+.training-network-panel {
+  padding: 11px;
+}
+
+.training-panel-title,
+.comparison-heading,
+.comparison-plot-head,
+.comparison-metrics,
+.training-loss-chart > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.training-panel-title strong,
+.training-panel-title span,
+.comparison-heading strong,
+.comparison-heading span {
+  display: block;
+}
+
+.training-panel-title strong,
+.comparison-heading strong {
+  font-size: 12px;
+}
+
+.training-panel-title div > span,
+.comparison-heading div > span {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.phase-chip {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border: 1px solid oklch(0.8 0.05 70);
+  border-radius: 999px;
+  color: var(--primary-dark);
+  background: var(--primary-pale);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.decision-plot {
+  display: block;
+  width: 100%;
+  max-height: 292px;
+  margin-top: 9px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+}
+
+.decision-plot--compact {
+  max-height: 104px;
+  margin-top: 6px;
+}
+
+.decision-plot-bg {
+  fill: var(--bg);
+}
+
+.decision-cell--zero {
+  fill: var(--data);
+}
+
+.decision-cell--one {
+  fill: var(--primary);
+}
+
+.decision-axis {
+  stroke: oklch(0.72 0.012 65 / 0.65);
+  stroke-width: 0.8;
+}
+
+.data-point {
+  stroke: var(--bg);
+  stroke-width: 1.2;
+}
+
+.data-point--0 {
+  fill: oklch(0.4 0.12 190);
+}
+
+.data-point--1 {
+  fill: oklch(0.49 0.15 68);
+}
+
+.data-point--validation {
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.plot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.plot-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-dot,
+.legend-ring {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-dot--zero { background: var(--data); }
+.legend-dot--one { background: var(--primary); }
+.legend-ring { border: 1.5px solid var(--ink); background: transparent; }
+
+.training-network {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.mini-edge {
+  stroke: var(--line-strong);
+  stroke-width: 0.8;
+  transition: stroke 180ms ease-out, stroke-width 180ms ease-out;
+}
+
+.mini-edge--forward,
+.mini-edge--backward,
+.mini-edge--update {
+  stroke: var(--primary);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+  animation: signal-flow 800ms linear infinite;
+}
+
+.mini-edge--backward {
+  stroke: var(--gradient);
+  animation-direction: reverse;
+}
+
+.mini-edge--update {
+  stroke: var(--activation);
+}
+
+.mini-node {
+  fill: var(--bg);
+  stroke: var(--primary-dark);
+  stroke-width: 1.2;
+}
+
+.mini-node--input {
+  fill: var(--data-pale);
+  stroke: var(--data);
+}
+
+.mini-node--output {
+  fill: var(--activation-pale);
+  stroke: var(--activation);
+}
+
+.mini-node-label {
+  fill: var(--ink);
+  font-size: 6px;
+  font-weight: 700;
+}
+
+.mini-index {
+  font-size: 3.7px;
+}
+
+.mini-layer-label {
+  fill: var(--muted);
+  font-size: 8px;
+  font-weight: 650;
+}
+
+.network-notation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  font-size: 11px;
+}
+
+.network-notation > span:last-child {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.model-comparison {
+  margin: 0 18px 18px;
+  padding: 10px 11px 11px;
+}
+
+.comparison-heading > small {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.comparison-plots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.comparison-plots > button {
+  min-width: 0;
+  padding: 7px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  cursor: pointer;
+  text-align: left;
+}
+
+.comparison-plots > button:hover,
+.comparison-plots > button.selected {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.comparison-plot-head strong,
+.comparison-metrics strong {
+  font-size: 11px;
+}
+
+.comparison-plot-head span,
+.comparison-metrics span,
+.comparison-metrics small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.comparison-metrics {
+  margin-top: 5px;
+}
+
+.comparison-metrics strong {
+  margin-left: auto;
+  color: var(--primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.training-stage-dot {
+  background: var(--primary) !important;
+  box-shadow: 0 0 0 4px var(--primary-pale) !important;
+}
+
+.training-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.training-metrics > div {
+  min-width: 0;
+  padding: 8px 5px;
+  background: var(--bg);
+  text-align: center;
+}
+
+.training-metrics span,
+.training-metrics strong {
+  display: block;
+}
+
+.training-metrics span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.training-metrics strong {
+  margin-top: 3px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.training-formula .math--display {
+  min-height: 82px;
+}
+
+.training-loss-chart,
+.training-best-result {
+  margin-top: 18px;
+}
+
+.training-loss-chart small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.loss-sparkline {
+  display: block;
+  width: 100%;
+  height: 72px;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+}
+
+.loss-sparkline line {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.loss-sparkline path {
+  fill: none;
+  stroke: var(--gradient);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.training-best-result {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.training-best-result > div {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  padding: 9px;
+}
+
+.training-best-result > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.training-best-result svg {
+  flex: 0 0 auto;
+  color: var(--primary-dark);
+}
+
+.training-best-result span,
+.training-best-result strong,
+.training-best-result small {
+  display: block;
+  min-width: 0;
+}
+
+.training-best-result strong {
+  font-size: 10px;
+}
+
+.training-best-result small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.depth-caveat {
+  margin-top: 18px;
+  padding: 10px;
+  border: 1px solid oklch(0.82 0.05 185);
+  border-radius: 6px;
+  background: var(--data-pale);
+}
+
+.training-timeline .stage-labels {
+  font-size: 9px;
+}
+
 @media (max-width: 1180px) {
   .app-shell {
     grid-template-columns: 236px minmax(420px, 1fr) 320px;
@@ -1015,6 +1645,14 @@ p {
   .workspace-head {
     padding-right: 18px;
     padding-left: 18px;
+  }
+
+  .training-shell {
+    grid-template-columns: 226px minmax(560px, 1fr) 310px;
+  }
+
+  .training-stage {
+    grid-template-columns: minmax(330px, 1.35fr) minmax(220px, 0.65fr);
   }
 }
 
@@ -1066,6 +1704,14 @@ p {
     grid-column: 1 / -1;
     grid-row: 3;
   }
+
+  .training-workspace {
+    min-height: 720px;
+  }
+
+  .training-stage {
+    grid-template-columns: minmax(360px, 1.25fr) minmax(250px, 0.75fr);
+  }
 }
 
 @media (max-width: 640px) {
@@ -1082,6 +1728,68 @@ p {
     min-width: 0;
     min-height: 470px;
     overflow: hidden;
+  }
+
+  .training-workspace {
+    order: 2;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .training-workspace-head {
+    position: static;
+    flex-direction: column;
+  }
+
+  .training-readouts {
+    width: 100%;
+  }
+
+  .training-readouts > div {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .training-stage {
+    grid-template-columns: 1fr;
+    padding: 12px 10px 10px;
+  }
+
+  .decision-plot {
+    max-height: none;
+  }
+
+  .training-network {
+    max-height: 190px;
+  }
+
+  .model-comparison {
+    margin: 0 10px 12px;
+  }
+
+  .comparison-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .comparison-heading > small {
+    text-align: left;
+  }
+
+  .comparison-plots {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .comparison-plots > button {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+
+  .decision-plot--compact {
+    max-height: 150px;
   }
 
   .workspace-head {
@@ -1168,13 +1876,21 @@ p {
   }
 
   .timeline {
-    order: 5;
+    order: 3;
     width: 100%;
     min-width: 0;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: 12px;
     padding: 10px 12px 8px;
+  }
+
+  .training-settings {
+    order: 4;
+  }
+
+  .training-inspector {
+    order: 5;
   }
 
   .transport {

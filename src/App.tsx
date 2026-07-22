@@ -17,6 +17,7 @@ import {
 import { courseVideoUrl } from './content/catalog'
 
 const StudySite = lazy(() => import('./components/StudySite'))
+const TrainingDemo = lazy(() => import('./components/TrainingDemo'))
 
 type Activation = 'sigmoid' | 'relu' | 'tanh'
 type Loss = 'bce' | 'mse'
@@ -93,6 +94,14 @@ const tutorials: Tutorial[] = [
     name: '深层网络',
     subtitle: '逐层抽象与链式法则',
     config: { layers: [4, 3, 2, 1], activation: 'relu', outputActivation: 'sigmoid', loss: 'bce', learningRate: 0.01, dataMode: 'batch' },
+  },
+  {
+    id: 'training',
+    short: '05',
+    mobileName: '训练',
+    name: '训练演示',
+    subtitle: '在模拟数据上观察模型学习',
+    config: { layers: [6, 4, 1], activation: 'tanh', outputActivation: 'sigmoid', loss: 'bce', learningRate: 0.18, dataMode: 'batch' },
   },
 ]
 
@@ -366,6 +375,33 @@ function buildSteps(config: Config): Step[] {
   return steps
 }
 
+function SvgIndexedLabel({
+  x,
+  y,
+  base,
+  layer,
+  index,
+  className,
+  suffix,
+}: {
+  x: number
+  y: number
+  base: string
+  layer?: number
+  index?: number
+  className: string
+  suffix?: string
+}) {
+  return (
+    <text x={x} y={y} textAnchor="middle" className={className}>
+      <tspan>{base}</tspan>
+      {layer !== undefined && <tspan className="svg-index svg-index--sup" baselineShift="super">[{layer}]</tspan>}
+      {index !== undefined && <tspan className="svg-index svg-index--sub" baselineShift="sub">{index}</tspan>}
+      {suffix && <tspan className="svg-label-suffix">{suffix}</tspan>}
+    </text>
+  )
+}
+
 function NetworkCanvas({ config, step }: { config: Config; step: Step }) {
   const inputCount = inputDetails(config.dataMode).inputCount
   const columns = [inputCount, ...config.layers]
@@ -423,21 +459,21 @@ function NetworkCanvas({ config, step }: { config: Config; step: Step }) {
                 <rect x={point.x - 31} y={point.y - 24} width="62" height="48" rx="6" className="node-ring" />
                 {isInput ? (
                   <>
-                    <text x={point.x} y={point.y - 7} textAnchor="middle" className="node-input-source">{`x${row + 1}`}</text>
+                    <SvgIndexedLabel x={point.x} y={point.y - 7} base="x" index={row + 1} className="node-input-source" />
                     <line x1={point.x - 23} y1={point.y} x2={point.x + 23} y2={point.y} className="node-divider" />
-                    <text x={point.x} y={point.y + 15} textAnchor="middle" className="node-value">{`a⁰${row + 1}`}</text>
+                    <SvgIndexedLabel x={point.x} y={point.y + 15} base="a" layer={0} index={row + 1} className="node-value" />
                   </>
                 ) : (
                   <>
-                    <text x={point.x - 17} y={point.y - 8} textAnchor="middle" className="node-param">{`w${row + 1}`}</text>
-                    <text x={point.x + 17} y={point.y - 8} textAnchor="middle" className="node-param">{`b${row + 1}`}</text>
+                    <SvgIndexedLabel x={point.x - 17} y={point.y - 8} base="w" layer={col} index={row + 1} className="node-param" />
+                    <SvgIndexedLabel x={point.x + 17} y={point.y - 8} base="b" layer={col} index={row + 1} className="node-param" />
                     <line x1={point.x - 23} y1={point.y} x2={point.x + 23} y2={point.y} className="node-divider" />
-                    <text x={point.x - 16} y={point.y + 15} textAnchor="middle" className="node-value">{`z${row + 1}`}</text>
+                    <SvgIndexedLabel x={point.x - 16} y={point.y + 15} base="z" layer={col} index={row + 1} className="node-value" />
                     <text x={point.x} y={point.y + 14} textAnchor="middle" className="node-arrow">→</text>
-                    <text x={point.x + 16} y={point.y + 15} textAnchor="middle" className="node-value">{`a${row + 1}`}</text>
+                    <SvgIndexedLabel x={point.x + 16} y={point.y + 15} base="a" layer={col} index={row + 1} className="node-value" />
                   </>
                 )}
-                {isOutput && <text x={point.x} y={point.y + 38} textAnchor="middle" className="focus-label">{`a⁽${config.layers.length}⁾ = ŷ`}</text>}
+                {isOutput && <SvgIndexedLabel x={point.x} y={point.y + 38} base="a" layer={config.layers.length} index={row + 1} suffix=" = ŷ" className="focus-label" />}
               </g>
             )
           }),
@@ -461,7 +497,7 @@ function NetworkCanvas({ config, step }: { config: Config; step: Step }) {
 
 function NeuronFocus({ config, step }: { config: Config; step: Step }) {
   const layer = (step.layerIndex ?? 0) + 1
-  const previous = step.layerIndex === 0 ? 'a^{[0]}=x' : `a^{[${layer - 1}]}`
+  const previous = step.layerIndex === 0 ? '\\mathbf{a}^{[0]}=\\mathbf{x}' : `\\mathbf{a}^{[${layer - 1}]}`
   const tokens: Array<{ formula: string; label: string; tone: string }> = step.phase === 'input'
     ? [
         { formula: 'x', label: '原始输入', tone: 'data' },
@@ -469,20 +505,20 @@ function NeuronFocus({ config, step }: { config: Config; step: Step }) {
       ]
     : step.phase === 'init'
       ? [
-          { formula: 'W^{[l]}', label: '连接权重', tone: 'parameter' },
-          { formula: 'b^{[l]}', label: '神经元偏置', tone: 'parameter' },
+          { formula: '\\mathbf{w}^{[l]}_1', label: '第 1 个神经元的权重', tone: 'parameter' },
+          { formula: 'b^{[l]}_1', label: '第 1 个神经元的偏置', tone: 'parameter' },
         ]
       : step.phase === 'linear'
         ? [
             { formula: previous, label: '本层输入', tone: 'data' },
-            { formula: `W^{[${layer}]},b^{[${layer}]}`, label: '线性映射', tone: 'parameter' },
-            { formula: `z^{[${layer}]}`, label: '激活前值', tone: 'activation' },
+            { formula: `\\mathbf{w}^{[${layer}]}_1,b^{[${layer}]}_1`, label: '第 1 个神经元的线性映射', tone: 'parameter' },
+            { formula: `z^{[${layer}]}_1`, label: '第 1 个神经元的激活前值', tone: 'activation' },
           ]
         : step.phase === 'activation'
           ? [
-              { formula: `z^{[${layer}]}`, label: '激活前值', tone: 'parameter' },
+              { formula: `z^{[${layer}]}_1`, label: '第 1 个神经元的激活前值', tone: 'parameter' },
               { formula: 'g(z)', label: activationLabels[layer === config.layers.length ? config.outputActivation : config.activation], tone: 'activation' },
-              { formula: layer === config.layers.length ? `a^{[${layer}]}=\\hat y` : `a^{[${layer}]}`, label: layer === config.layers.length ? '模型预测' : '下一层输入', tone: 'activation' },
+              { formula: layer === config.layers.length ? `a^{[${layer}]}_1=\\hat y` : `a^{[${layer}]}_1`, label: layer === config.layers.length ? '模型预测' : '下一层输入的一部分', tone: 'activation' },
             ]
           : step.phase === 'loss'
             ? [
@@ -498,21 +534,21 @@ function NeuronFocus({ config, step }: { config: Config; step: Step }) {
                 ]
               : step.phase === 'backpropActivation'
                 ? [
-                    { formula: `dA^{[${layer}]}`, label: '上游梯度', tone: 'gradient' },
-                    { formula: `g'(Z^{[${layer}]})`, label: '激活导数', tone: 'activation' },
-                    { formula: `dZ^{[${layer}]}`, label: '线性梯度', tone: 'gradient' },
+                    { formula: `da^{[${layer}]}_1`, label: '第 1 个神经元的上游梯度', tone: 'gradient' },
+                    { formula: `g'(z^{[${layer}]}_1)`, label: '该神经元的激活导数', tone: 'activation' },
+                    { formula: `dz^{[${layer}]}_1`, label: '该神经元的线性梯度', tone: 'gradient' },
                   ]
                 : step.phase === 'backpropParams'
                   ? [
-                      { formula: `dZ^{[${layer}]}`, label: '本层误差信号', tone: 'gradient' },
-                      { formula: `dW^{[${layer}]}`, label: '更新 W', tone: 'gradient' },
-                      { formula: `db^{[${layer}]}`, label: '更新 b', tone: 'gradient' },
-                      { formula: `dA^{[${layer - 1}]}`, label: layer === 1 ? '反传终点' : '进入上一层', tone: 'gradient' },
+                      { formula: `dz^{[${layer}]}_1`, label: '第 1 个神经元的误差信号', tone: 'gradient' },
+                      { formula: `d\\mathbf{w}^{[${layer}]}_1`, label: '更新该神经元的权重', tone: 'gradient' },
+                      { formula: `db^{[${layer}]}_1`, label: '更新该神经元的偏置', tone: 'gradient' },
+                      { formula: `d\\mathbf{a}^{[${layer - 1}]}`, label: layer === 1 ? '反传到输入' : '汇总后进入上一层', tone: 'gradient' },
                     ]
                   : [
-                      { formula: `W^{[${layer}]},b^{[${layer}]}`, label: '旧参数', tone: 'parameter' },
-                      { formula: '\\alpha(dW,db)', label: '学习率 × 梯度', tone: 'gradient' },
-                      { formula: `W_{new}^{[${layer}]},b_{new}^{[${layer}]}`, label: layer === 1 ? '本轮更新完成' : `继续反传 dA^{[${layer - 1}]}`, tone: 'parameter' },
+                      { formula: `\\mathbf{w}^{[${layer}]}_1,b^{[${layer}]}_1`, label: '该神经元的旧参数', tone: 'parameter' },
+                      { formula: `\\alpha(d\\mathbf{w}^{[${layer}]}_1,db^{[${layer}]}_1)`, label: '学习率 × 梯度', tone: 'gradient' },
+                      { formula: `\\mathbf{w}^{[${layer}]}_{1,new},b^{[${layer}]}_{1,new}`, label: layer === 1 ? '本轮更新完成' : `继续反传 dA^{[${layer - 1}]}`, tone: 'parameter' },
                     ]
 
   return (
@@ -832,7 +868,13 @@ export default function App() {
               <StudySite key={notesSession} initialChapterId={notesSession === 0 && initialRoute.view === 'notes' ? initialRoute.chapterId : undefined} onOpenLab={openLab} />
             </Suspense>
           )
-          : <Workbench key={labSession} initialTutorialId={labTutorialId} onModeChange={setLabTutorialId} />}
+          : labTutorialId === 'training'
+            ? (
+              <Suspense fallback={<div className="site-loading" aria-label="正在载入训练演示"><span /><span /><span /></div>}>
+                <TrainingDemo key={labSession} />
+              </Suspense>
+            )
+            : <Workbench key={labSession} initialTutorialId={labTutorialId} onModeChange={setLabTutorialId} />}
       </div>
     </div>
   )
