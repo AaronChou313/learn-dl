@@ -4,7 +4,7 @@
 
 ## 在线预览
 
-[打开 Deep Learning 学习站](https://learn-dl.aaronchou313.workers.dev/)
+[打开 Deep Learning 学习站](https://aaronchou313.github.io/learn-dl/)
 
 ## 主要功能
 
@@ -101,6 +101,10 @@ npm run dev      # 启动开发服务器
 npm run build    # 类型检查并生成生产构建
 npm run preview  # 本地预览生产构建
 ```
+
+## 部署
+
+推送到 `main` 分支后，GitHub Actions 会自动构建站点并发布到 GitHub Pages。部署工作流位于 `.github/workflows/deploy-pages.yml`。
 
 ## 页面路由
 

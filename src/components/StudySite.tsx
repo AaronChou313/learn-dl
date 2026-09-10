@@ -52,6 +52,7 @@ function slugify(text: string) {
 }
 
 function normalizeMarkdown(source: string) {
+  const notesAssetsBase = `${import.meta.env.BASE_URL}notes-assets/`
   const withoutDocumentTitle = source.includes('[TOC]')
     ? source.replace(/^[\s\S]*?^\[TOC\][^\S\r\n]*(?:\r?\n)*/m, '')
     : source.replace(/^\s*#\s+[^\n]+(?:\r?\n)+/, '')
@@ -60,8 +61,8 @@ function normalizeMarkdown(source: string) {
     .replace(/\u200b/g, '')
     .replace(/^#([^#\s])/gm, '# $1')
     .replace(/\*\*([^*\n]+?)([：:])\*\*/g, '**$1**$2')
-    .replace(/\]\(notation\.html\)/g, '](/notes/notation)')
-    .replace(/(?:\.\.\/)?images\//g, '/notes-assets/')
+    .replace(/\]\(notation\.html\)/g, '](#notes/notation)')
+    .replace(/(?:\.\.\/)?images\//g, notesAssetsBase)
 }
 
 function extractHeadings(source: string) {
